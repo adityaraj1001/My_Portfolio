@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    body {
+        background:#f5f7fb;
+    }
+
+    .dashboard {
+        display: flex;
+        min-height: 90vh;
+    }
+
+    .sidebar {
+        width: 220px;
+        background: #111827;
+        color: white;
+        padding: 20px;
+    }
+
+    .sidebar h3 {
+        font-weight: 700;
+        margin-bottom: 30px;
+    }
+
+    .sidebar a {
+        display: block;
+        color: #d1d5db;
+        padding: 10px;
+        margin-bottom: 10px;
+        text-decoration: none;
+        border-radius: 8px;
+    }
+
+    .sidebar a:hover {
+        background: #1f2937;
+        color: white;
+    }
+
+    .content {
+        flex: 1;
+        padding: 30px;
+    }
+
+    .card-box {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    }
+
+    .card-title {
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    .big-number {
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    .topbar {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 20px;
+    }
+</style>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h3>Admin Panel</h3>
+
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'add_project' %}">Add Project</a>
+        <a href="{% url 'home' %}">View Website</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+        <!-- TOP BAR -->
+        <div class="topbar">
+            <h4>Welcome, {{ request.user.username }}</h4>
+            <span>Portfolio Dashboard</span>
+        </div>
+
+        <!-- STATS -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card-box">
+                    <div class="card-title">Total Projects</div>
+                    <div class="big-number">{{ projects|length }}</div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card-box">
+                    <div class="card-title">Messages</div>
+                    <div class="big-number">{{ messages|length }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROJECT LIST -->
+        <div class="card-box mb-4">
+            <h5 class="mb-3">Projects</h5>
+
+            {% for p in projects %}
+                <div class="border p-2 mb-2 rounded d-flex justify-content-between align-items-center">
+                    <span>{{ p.title }}</span>
+
+                    <div>
+                        <a href="{% url 'edit_project' p.slug %}" class="btn btn-sm btn-warning">Edit</a>
+                        <a href="{% url 'delete_project' p.slug %}" class="btn btn-sm btn-danger">Delete</a>
+                    </div>
+                </div>
+            {% empty %}
+                <p>No projects added yet</p>
+            {% endfor %}
+        </div>
+
+        <!-- CONTACT MESSAGES -->
+        <div class="card-box">
+            <h5 class="mb-3">Contact Messages</h5>
+
+            {% for m in messages %}
+                <div class="border p-2 mb-2 rounded">
+                    <strong>{{ m.name }}</strong> ({{ m.email }})
+                    <p>{{ m.message }}</p>
+                </div>
+            {% empty %}
+                <p>No messages yet</p>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

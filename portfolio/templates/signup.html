@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .auth-box{
+        max-width: 400px;
+        margin: 80px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+        text-align:center;
+    }
+    .auth-box input{
+        width:100%;
+        padding:10px;
+        margin:10px 0;
+        border-radius:8px;
+        border:1px solid #ddd;
+    }
+    .auth-btn{
+        background:#10b981;
+        color:white;
+        padding:10px 20px;
+        border:none;
+        border-radius:8px;
+        width:100%;
+        cursor:pointer;
+    }
+    .auth-btn:hover{
+        background:#059669;
+    }
+    .error{
+        color:red;
+        font-size:13px;
+        margin-bottom:5px;
+    }
+</style>
+
+<div class="auth-box">
+    <h2>Create Account</h2>
+
+    <!-- SHOW ERROR MESSAGES ONLY -->
+    {% if messages %}
+        {% for message in messages %}
+            <p class="error">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="text" name="username" placeholder="Username" required>
+
+        <input type="password" name="password1" placeholder="Password" required>
+
+        <input type="password" name="password2" placeholder="Confirm Password" required>
+
+        <button type="submit" class="auth-btn">Register</button>
+    </form>
+
+    <p style="margin-top:15px;">
+        Already have an account? 
+        <a href="{% url 'login' %}">Login</a>
+    </p>
+</div>
+
+{% endblock %}
