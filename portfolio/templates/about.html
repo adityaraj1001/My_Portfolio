@@ -1,38 +1,77 @@
 {% extends 'base.html' %}
 {% block content %}
 
-<h2 class="text-center section"> About Me</h2>
-<p class="text-center">
-I am Aditya Raj, a passionate B.Tech Computer Science student who enjoys building web applications and solving problems using programming.
-</p>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
-<h2 class="text-center section"> Education</h2>
-<div class="text-center">
-    <p><strong>B.Tech in Computer Science & Engineering</strong></p>
-    <p>Your College Name</p>
-    <p>2022 - 2026</p>
+<style>
+    .section-title { border-bottom: 2px solid #007bff; display: inline-block; padding-bottom: 5px; margin-bottom: 20px; }
+    .skill-card { background: #fff; transition: transform 0.3s; border-radius: 10px; height: 100%; }
+    .skill-card:hover { transform: translateY(-5px); border-left: 4px solid #007bff; }
+</style>
+
+<div class="container py-5">
+    <h2 class="text-center section mb-4">About Me</h2>
+    <p class="text-center mx-auto" style="max-width: 800px; font-size: 1.1rem; color: #555; line-height: 1.6;">
+        I am <strong>Aditya Raj</strong>, a results-driven B.Tech student specializing in Computer Science. 
+        My passion lies in bridging the gap between complex backend logic and intuitive user experiences. 
+        I thrive in environments where I can build scalable, real-world solutions using <strong>Django</strong>.
+    </p>
+
+    <div class="row mt-5">
+        <div class="col-md-6 mb-4">
+            <h3 class="section-title"><i class="fas fa-graduation-cap me-2"></i>Education</h3>
+            <div class="card p-4 shadow-sm border-0 mb-3">
+                <p class="mb-1"><strong>B.Tech in Computer Science & Engineering</strong></p>
+                <p class="text-muted mb-1">Your University Name, City</p>
+                <p class="text-primary small mb-0">2022 - 2026 | CGPA: X.X/10.0</p>
+            </div>
+        </div>
+        
+        <div class="col-md-6 mb-4">
+            <h3 class="section-title"><i class="fas fa-trophy me-2"></i>Key Achievements</h3>
+            <ul class="list-group list-group-flush shadow-sm rounded">
+                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i><strong>Vote-Xpress:</strong> Engineered secure voting via Django.</li>
+                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i><strong>Data Analysis:</strong> EV population dashboard project.</li>
+                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i><strong>Top Tier:</strong> Ranked in top 10% of the department.</li>
+            </ul>
+        </div>
+    </div>
+
+    <h2 class="text-center mt-5 mb-4">Technical Proficiency</h2>
+    <div class="row text-center">
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="skill-card p-3 shadow-sm border">
+                <i class="fas fa-code fa-2x text-primary mb-2"></i><br>
+                <strong>Languages</strong><br><span class="small">Python, C++, SQL</span>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="skill-card p-3 shadow-sm border">
+                <i class="fas fa-layer-group fa-2x text-primary mb-2"></i><br>
+                <strong>Frameworks</strong><br><span class="small">Django, Bootstrap</span>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="skill-card p-3 shadow-sm border">
+                <i class="fas fa-tools fa-2x text-primary mb-2"></i><br>
+                <strong>Tools</strong><br><span class="small">Git, Docker, VS Code</span>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="skill-card p-3 shadow-sm border">
+                <i class="fas fa-database fa-2x text-primary mb-2"></i><br>
+                <strong>Databases</strong><br><span class="small">PostgreSQL, MySQL</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5 p-5 bg-light rounded text-center shadow-sm">
+        <h3>Why Work With Me?</h3>
+        <p class="lead text-muted">
+            I combine technical skill with a strong work ethic to deliver impactful software on time.
+        </p>
+        <a href="#contact" class="btn btn-primary btn-lg mt-3">Let's Connect</a>
+    </div>
 </div>
-
-<h2 class="text-center section">Tech Stack</h2>
-<div class="row text-center mt-3">
-    <div class="col-md-2"><div class="skill-card">Python</div></div>
-    <div class="col-md-2"><div class="skill-card">C++</div></div>
-    <div class="col-md-2"><div class="skill-card">Django</div></div>
-    <div class="col-md-2"><div class="skill-card">HTML</div></div>
-    <div class="col-md-2"><div class="skill-card">CSS</div></div>
-    <div class="col-md-2"><div class="skill-card">Git</div></div>
-</div>
-
-<h2 class="text-center section"> Achievements</h2>
-<ul class="text-center">
-    <li>Built multiple academic projects in C++ and Django</li>
-    <li>Developed Vote-Xpress Online Voting System</li>
-    <li>Created EV population dashboard project</li>
-</ul>
-
-<h2 class="text-center section"> Why Hire Me?</h2>
-<p class="text-center">
-I am a quick learner, problem solver and passionate developer ready to build real-world applications.
-</p>
 
 {% endblock %}

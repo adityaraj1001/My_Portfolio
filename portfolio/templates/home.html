@@ -182,19 +182,57 @@
     </div>
 </section>
 
-<section id="about" class="py-5 bg-light">
-    <div class="container text-center py-5">
-        <h2 class="fw-bold mb-4 display-5">Know Me More</h2>
-        <p class="mx-auto text-muted fs-5 mb-5" style="max-width: 850px; line-height: 1.8;">
-            I’m a B.Tech Computer Science Engineering student focused on building real-world 
-            applications using Django, Machine Learning, and modern web technologies. 
-            I enjoy solving problems, developing scalable systems, and creating impact.
-        </p>
-        <div class="row g-4 pt-4 border-top">
-            <div class="col-md-3"><div class="detail-item"><strong>Name</strong><p>Aditya Raj</p></div></div>
-            <div class="col-md-3"><div class="detail-item"><strong>Email</strong><p class="small">aditya1raj2005@gmail.com</p></div></div>
-            <div class="col-md-3"><div class="detail-item"><strong>Born</strong><p>01 Oct 2005</p></div></div>
-            <div class="col-md-3"><div class="detail-item"><strong>Location</strong><p>Bihar, India</p></div></div>
+<section id="about" class="py-5 bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold display-5 text-dark">Know Me More</h2>
+            <div class="mx-auto" style="width: 60px; height: 4px; background: #f4b400; border-radius: 10px;"></div>
+        </div>
+
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-7">
+                <h3 class="fw-bold h4 mb-3 text-dark">About Myself</h3>
+                <p class="text-muted fs-5 mb-4" style="line-height: 1.8;">
+                    I am <strong>Aditya Raj</strong>, a Computer Science Engineering student at <strong>Lovely Professional University</strong>. I am deeply passionate about <strong>Data Science</strong> and <strong>Machine Learning</strong>, with a strong interest in building intelligent systems that solve complex, real-world challenges.
+                </p>
+                <p class="text-muted fs-5 mb-4" style="line-height: 1.8;">
+                    My technical expertise includes working with <strong>Django</strong> for robust backend development and leveraging <strong>Python</strong> for data analysis and predictive modeling. I focus on writing efficient code grounded in <strong>Core CS Fundamentals</strong> such as DBMS, Operating Systems, and OOPS.
+                </p>
+                
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <div class="px-4 py-2 bg-light border rounded-pill shadow-sm">
+                        <span class="text-dark"><strong>100+</strong> LeetCode Solved </span>
+                    </div>
+                    <div class="px-4 py-2 bg-light border rounded-pill shadow-sm">
+                        <span class="text-dark"><strong>50+</strong> HackerRank Solved </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="card p-4 shadow-lg border-0 bg-white rounded-4" style="border-top: 4px solid #f4b400 !important;">
+                    <h4 class="fw-bold mb-4 text-dark text-center">Personal Details</h4>
+                    
+                    <div class="d-flex flex-column gap-3">
+                        <div class="border-bottom pb-2">
+                            <small class="text-muted text-uppercase fw-bold" style="font-size: 0.7rem;">Email</small>
+                            <p class="mb-0 fw-bold">aditya1raj2005@gmail.com </p>
+                        </div>
+                        <div class="border-bottom pb-2">
+                            <small class="text-muted text-uppercase fw-bold" style="font-size: 0.7rem;">Phone</small>
+                            <p class="mb-0 fw-bold">+91-6299035125 </p>
+                        </div>
+                        <div class="border-bottom pb-2">
+                            <small class="text-muted text-uppercase fw-bold" style="font-size: 0.7rem;">Location</small>
+                            <p class="mb-0 fw-bold">Bihar, India </p>
+                        </div>
+                        <div>
+                            <small class="text-muted text-uppercase fw-bold" style="font-size: 0.7rem;">Education</small>
+                            <p class="mb-0 fw-bold">B.Tech CSE, LPU </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </section>
@@ -254,6 +292,71 @@
                 </div>
             </div>
             {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="certifications" class="py-5 bg-white">
+    <div class="container py-5 text-center">
+        <h2 class="fw-bold display-5 mb-3">Certifications</h2>
+        <div class="mx-auto mb-5" style="width: 80px; height: 4px; background: #f4b400;"></div>
+
+        <div class="row g-4 text-start">
+            <div class="col-lg-3 col-md-6">
+                <div class="card h-100 border-0 shadow-sm rounded-4 bg-white">
+                    <div class="card-body p-4 d-flex flex-column text-center">
+                        <i class="bi bi-shield-lock-fill text-warning fs-1 mb-3"></i>
+                        <h6 class="fw-bold mb-2">Privacy & Security in Online Social Media</h6>
+                        <p class="text-muted small mb-1">NPTEL | IIIT Hyderabad </p>
+                        <p class="text-secondary small mb-3">Nov 2025 </p>
+                        <div class="mt-auto">
+                            <a href="{% static 'certificates/nptel_privacy.jpg' %}" target="_blank" class="btn btn-outline-warning btn-sm rounded-pill px-3">View Certificate</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card h-100 border-0 shadow-sm rounded-4 bg-white">
+                    <div class="card-body p-4 d-flex flex-column text-center">
+                        <i class="bi bi-robot text-warning fs-1 mb-3"></i>
+                        <h6 class="fw-bold mb-2">Generative AI Apps and Solutions</h6>
+                        <p class="text-muted small mb-1">Udemy | No-Code </p>
+                        <p class="text-secondary small mb-3">Aug 2024 </p>
+                        <div class="mt-auto">
+                            <a href="{% static 'certificates/udemy_genai.jpg' %}" target="_blank" class="btn btn-outline-warning btn-sm rounded-pill px-3">View Certificate</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card h-100 border-0 shadow-sm rounded-4 bg-white">
+                    <div class="card-body p-4 d-flex flex-column text-center">
+                        <i class="bi bi-code-square text-warning fs-1 mb-3"></i>
+                        <h6 class="fw-bold mb-2">Mastering in C: Basic to Beyond</h6>
+                        <p class="text-muted small mb-1">CSE Pathshala </p>
+                        <p class="text-secondary small mb-3">Mar 2024 </p>
+                        <div class="mt-auto">
+                            <a href="{% static 'certificates/pathshala_c.jpg' %}" target="_blank" class="btn btn-outline-warning btn-sm rounded-pill px-3">View Certificate</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card h-100 border-0 shadow-sm rounded-4 bg-white">
+                    <div class="card-body p-4 d-flex flex-column text-center">
+                        <i class="bi bi-box-seam-fill text-warning fs-1 mb-3"></i>
+                        <h6 class="fw-bold mb-2">Object Oriented Programming</h6>
+                        <p class="text-muted small mb-1">NeoColab </p>
+                        <p class="text-secondary small mb-3">Jan 2024 </p>
+                        <div class="mt-auto">
+                            <a href="{% static 'certificates/neocolab_oop.jpg' %}" target="_blank" class="btn btn-outline-warning btn-sm rounded-pill px-3">View Certificate</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </section>
